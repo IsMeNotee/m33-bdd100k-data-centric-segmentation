@@ -1,0 +1,22 @@
+{
+  "study": "student-v4-copypaste-b2-full998",
+  "config": "configs\\study_10k_v4_b2_cp.json",
+  "val_mode": "full10k",
+  "input_size": [
+    512,
+    896
+  ],
+  "train_images": 329,
+  "dev_images": 41,
+  "eval_images": 998,
+  "leaked_removed": 0,
+  "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+  "baseline_miou": 0.5200341862878455,
+  "pilot_student_miou": 0.5988202443734417,
+  "pilot_student_tta_miou": 0.6094827661348478,
+  "student_vs_baseline_pp": 7.878605808559625,
+  "control_official_miou": null,
+  "student_minus_official_pp": null,
+  "pilot_checkpoint": "D:/AI-Projects/m33-bdd100k-segmentation/checkpoints/studies/student-v4-copypaste-b2-full998/pilot_student/best",
+  "control_checkpoint": null
+}

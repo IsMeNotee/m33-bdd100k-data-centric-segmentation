@@ -1,0 +1,1043 @@
+{
+  "student_image_count": 100,
+  "matched_official_count": 100,
+  "coverage_pct": 81.43,
+  "annotated_classes": [
+    "road",
+    "sidewalk",
+    "building",
+    "wall",
+    "fence",
+    "pole",
+    "traffic light",
+    "traffic sign",
+    "vegetation",
+    "terrain",
+    "sky",
+    "person",
+    "rider",
+    "car",
+    "truck",
+    "bus",
+    "motorcycle",
+    "bicycle"
+  ],
+  "missing_classes": [
+    "train"
+  ],
+  "student_class_pixels": {
+    "road": 21378338,
+    "sidewalk": 2075012,
+    "building": 15373868,
+    "wall": 1722505,
+    "fence": 1074603,
+    "pole": 1014484,
+    "traffic light": 145539,
+    "traffic sign": 393420,
+    "vegetation": 10091761,
+    "terrain": 887624,
+    "sky": 12446104,
+    "person": 312664,
+    "rider": 4208,
+    "car": 6941250,
+    "truck": 661630,
+    "bus": 510941,
+    "train": 0,
+    "motorcycle": 1924,
+    "bicycle": 8996
+  },
+  "mask_vs_official_all_pixels": {
+    "image_count": 100,
+    "valid_pixels": 71222398,
+    "pixel_accuracy": 0.8502267924199912,
+    "miou": 0.5546440190021417,
+    "classes_in_mean": 19,
+    "classes": {
+      "road": {
+        "iou": 0.8801324352290119,
+        "gt_pixels": 20756025,
+        "pred_pixels": 19725349
+      },
+      "sidewalk": {
+        "iou": 0.48712803958801376,
+        "gt_pixels": 1729777,
+        "pred_pixels": 1546201
+      },
+      "building": {
+        "iou": 0.7378709879377464,
+        "gt_pixels": 12945741,
+        "pred_pixels": 13197127
+      },
+      "wall": {
+        "iou": 0.338753095499899,
+        "gt_pixels": 601187,
+        "pred_pixels": 678424
+      },
+      "fence": {
+        "iou": 0.520374430909197,
+        "gt_pixels": 910236,
+        "pred_pixels": 679691
+      },
+      "pole": {
+        "iou": 0.3450199632549148,
+        "gt_pixels": 936903,
+        "pred_pixels": 885248
+      },
+      "traffic light": {
+        "iou": 0.3967697852329211,
+        "gt_pixels": 76660,
+        "pred_pixels": 131847
+      },
+      "traffic sign": {
+        "iou": 0.5194189200635027,
+        "gt_pixels": 382592,
+        "pred_pixels": 317029
+      },
+      "vegetation": {
+        "iou": 0.6635581977289704,
+        "gt_pixels": 11127028,
+        "pred_pixels": 9792218
+      },
+      "terrain": {
+        "iou": 0.5131570097001099,
+        "gt_pixels": 800875,
+        "pred_pixels": 683874
+      },
+      "sky": {
+        "iou": 0.8828968143675748,
+        "gt_pixels": 12594645,
+        "pred_pixels": 12240828
+      },
+      "person": {
+        "iou": 0.6365640681845595,
+        "gt_pixels": 278154,
+        "pred_pixels": 305286
+      },
+      "rider": {
+        "iou": 0.5007489835223625,
+        "gt_pixels": 2931,
+        "pred_pixels": 4082
+      },
+      "car": {
+        "iou": 0.8169465330491248,
+        "gt_pixels": 7130774,
+        "pred_pixels": 6845186
+      },
+      "truck": {
+        "iou": 0.6686976995768239,
+        "gt_pixels": 424632,
+        "pred_pixels": 519387
+      },
+      "bus": {
+        "iou": 0.7086274912426935,
+        "gt_pixels": 481255,
+        "pred_pixels": 500630
+      },
+      "train": {
+        "iou": 0.0,
+        "gt_pixels": 33375,
+        "pred_pixels": 0
+      },
+      "motorcycle": {
+        "iou": 0.4569476082004556,
+        "gt_pixels": 1635,
+        "pred_pixels": 1563
+      },
+      "bicycle": {
+        "iou": 0.464624297752809,
+        "gt_pixels": 7973,
+        "pred_pixels": 8712
+      }
+    }
+  },
+  "mask_vs_official_labeled_only": {
+    "miou": 0.57046965308681,
+    "pixel_accuracy": 0.8896973968789534,
+    "image_count": 100,
+    "valid_pixels": 68062682,
+    "classes_in_mean": 19,
+    "classes": {
+      "road": {
+        "iou": 0.918179313207846,
+        "gt_pixels": 19863833,
+        "pred_pixels": 19725349
+      },
+      "sidewalk": {
+        "iou": 0.5069948142464593,
+        "gt_pixels": 1643456,
+        "pred_pixels": 1546201
+      },
+      "building": {
+        "iou": 0.7667983646350888,
+        "gt_pixels": 12378244,
+        "pred_pixels": 13197127
+      },
+      "wall": {
+        "iou": 0.3419947758837217,
+        "gt_pixels": 592127,
+        "pred_pixels": 678424
+      },
+      "fence": {
+        "iou": 0.5407317536072466,
+        "gt_pixels": 870866,
+        "pred_pixels": 679691
+      },
+      "pole": {
+        "iou": 0.3607303328296307,
+        "gt_pixels": 877902,
+        "pred_pixels": 885248
+      },
+      "traffic light": {
+        "iou": 0.40939346811819594,
+        "gt_pixels": 72057,
+        "pred_pixels": 131847
+      },
+      "traffic sign": {
+        "iou": 0.531528147869936,
+        "gt_pixels": 372102,
+        "pred_pixels": 317029
+      },
+      "vegetation": {
+        "iou": 0.711626149343974,
+        "gt_pixels": 10277629,
+        "pred_pixels": 9792218
+      },
+      "terrain": {
+        "iou": 0.5217562955026351,
+        "gt_pixels": 784703,
+        "pred_pixels": 683874
+      },
+      "sky": {
+        "iou": 0.9038112543814179,
+        "gt_pixels": 12289424,
+        "pred_pixels": 12240828
+      },
+      "person": {
+        "iou": 0.6438385701113554,
+        "gt_pixels": 274126,
+        "pred_pixels": 305286
+      },
+      "rider": {
+        "iou": 0.5007489835223625,
+        "gt_pixels": 2931,
+        "pred_pixels": 4082
+      },
+      "car": {
+        "iou": 0.8513757659421025,
+        "gt_pixels": 6819713,
+        "pred_pixels": 6845186
+      },
+      "truck": {
+        "iou": 0.6736933397681679,
+        "gt_pixels": 420437,
+        "pred_pixels": 519387
+      },
+      "bus": {
+        "iou": 0.7095807391996041,
+        "gt_pixels": 480483,
+        "pred_pixels": 500630
+      },
+      "train": {
+        "iou": 0.0,
+        "gt_pixels": 33153,
+        "pred_pixels": 0
+      },
+      "motorcycle": {
+        "iou": 0.4815170427268363,
+        "gt_pixels": 1523,
+        "pred_pixels": 1563
+      },
+      "bicycle": {
+        "iou": 0.464624297752809,
+        "gt_pixels": 7973,
+        "pred_pixels": 8712
+      }
+    }
+  },
+  "top_confusions": [
+    {
+      "official_class": "vegetation",
+      "student_class": "building",
+      "pixels": 1251761,
+      "rate_pct": 12.18
+    },
+    {
+      "official_class": "sidewalk",
+      "student_class": "road",
+      "pixels": 421628,
+      "rate_pct": 25.65
+    },
+    {
+      "official_class": "wall",
+      "student_class": "vegetation",
+      "pixels": 206934,
+      "rate_pct": 34.95
+    },
+    {
+      "official_class": "pole",
+      "student_class": "building",
+      "pixels": 197630,
+      "rate_pct": 22.51
+    },
+    {
+      "official_class": "fence",
+      "student_class": "vegetation",
+      "pixels": 150557,
+      "rate_pct": 17.29
+    },
+    {
+      "official_class": "terrain",
+      "student_class": "vegetation",
+      "pixels": 123018,
+      "rate_pct": 15.68
+    },
+    {
+      "official_class": "terrain",
+      "student_class": "road",
+      "pixels": 85128,
+      "rate_pct": 10.85
+    },
+    {
+      "official_class": "pole",
+      "student_class": "vegetation",
+      "pixels": 77608,
+      "rate_pct": 8.84
+    },
+    {
+      "official_class": "bus",
+      "student_class": "car",
+      "pixels": 66539,
+      "rate_pct": 13.85
+    },
+    {
+      "official_class": "traffic sign",
+      "student_class": "sky",
+      "pixels": 63386,
+      "rate_pct": 17.03
+    },
+    {
+      "official_class": "traffic sign",
+      "student_class": "building",
+      "pixels": 40344,
+      "rate_pct": 10.84
+    },
+    {
+      "official_class": "train",
+      "student_class": "car",
+      "pixels": 32411,
+      "rate_pct": 97.76
+    }
+  ],
+  "per_image_scores": [
+    {
+      "id": "0104a3f0-929423cc",
+      "coverage_pct": 96.16,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.37
+    },
+    {
+      "id": "03a5976c-6d4c517f",
+      "coverage_pct": 87.74,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 85.21
+    },
+    {
+      "id": "07c73bfa-92365af9",
+      "coverage_pct": 71.31,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 94.11
+    },
+    {
+      "id": "0868eac6-a0c2cf12",
+      "coverage_pct": 91.62,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.86
+    },
+    {
+      "id": "09c148af-c0630001",
+      "coverage_pct": 81.69,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 88.79
+    },
+    {
+      "id": "0ceb02a1-9d25dd06",
+      "coverage_pct": 74.05,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.62
+    },
+    {
+      "id": "104048db-00000000",
+      "coverage_pct": 93.78,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 88.74
+    },
+    {
+      "id": "135a9651-86d7842c",
+      "coverage_pct": 93.67,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.49
+    },
+    {
+      "id": "13db8748-a4771ddd",
+      "coverage_pct": 99.69,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.39
+    },
+    {
+      "id": "13dcefd6-8b81e410",
+      "coverage_pct": 77.13,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 83.18
+    },
+    {
+      "id": "1c525719-b1337f62",
+      "coverage_pct": 93.13,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 96.36
+    },
+    {
+      "id": "1e15cae7-5d932386",
+      "coverage_pct": 94.52,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 94.01
+    },
+    {
+      "id": "1f1ba65a-c0fbf6a8",
+      "coverage_pct": 74.17,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 77.58
+    },
+    {
+      "id": "20b3b81c-0ae81a55",
+      "coverage_pct": 90.86,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 93.72
+    },
+    {
+      "id": "215b7b34-864de34f",
+      "coverage_pct": 76.64,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 95.29
+    },
+    {
+      "id": "2224c461-351255b4",
+      "coverage_pct": 99.14,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 93.21
+    },
+    {
+      "id": "26190b83-39ccb412",
+      "coverage_pct": 96.04,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 94.78
+    },
+    {
+      "id": "270654e8-00000000",
+      "coverage_pct": 95.13,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 76.18
+    },
+    {
+      "id": "27335d48-da29bd29",
+      "coverage_pct": 76.02,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 92.02
+    },
+    {
+      "id": "2b49d4cc-9dd70001",
+      "coverage_pct": 61.39,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 80.36
+    },
+    {
+      "id": "2b7ddd2e-ef0685f7",
+      "coverage_pct": 78.29,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 92.14
+    },
+    {
+      "id": "2c917da8-883da6b6",
+      "coverage_pct": 47.31,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.1
+    },
+    {
+      "id": "2dac521f-a8f1f35a",
+      "coverage_pct": 87.92,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.02
+    },
+    {
+      "id": "2e684669-8fd505f8",
+      "coverage_pct": 64.58,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 75.69
+    },
+    {
+      "id": "307be9b0-6e850000",
+      "coverage_pct": 79.6,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 93.9
+    },
+    {
+      "id": "3335e32b-d9fab7f9",
+      "coverage_pct": 84.92,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 95.24
+    },
+    {
+      "id": "3af90444-0e6a8181",
+      "coverage_pct": 96.42,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 93.42
+    },
+    {
+      "id": "3cdd3c22-a10d568c",
+      "coverage_pct": 97.18,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 92.27
+    },
+    {
+      "id": "3df93181-c7ad676b",
+      "coverage_pct": 76.57,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 98.07
+    },
+    {
+      "id": "3e9463b6-fc073d20",
+      "coverage_pct": 90.9,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 94.1
+    },
+    {
+      "id": "3ea9f3fe-c1ed2d21",
+      "coverage_pct": 84.69,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 92.54
+    },
+    {
+      "id": "3ef9f646-8bc57e03",
+      "coverage_pct": 95.29,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 97.93
+    },
+    {
+      "id": "41822cbd-2d85ad88",
+      "coverage_pct": 69.82,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 81.97
+    },
+    {
+      "id": "41f0f7be-1394f6ee",
+      "coverage_pct": 97.44,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 96.11
+    },
+    {
+      "id": "41fcc817-00000000",
+      "coverage_pct": 80.83,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 77.79
+    },
+    {
+      "id": "437a528e-65cd2b56",
+      "coverage_pct": 71.62,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.76
+    },
+    {
+      "id": "44e5b08d-00d72c3f",
+      "coverage_pct": 82.19,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 74.12
+    },
+    {
+      "id": "46429fa6-7a32676e",
+      "coverage_pct": 67.89,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 94.11
+    },
+    {
+      "id": "46623c2e-c2fe52e7",
+      "coverage_pct": 44.75,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 96.76
+    },
+    {
+      "id": "4899be53-dcc6c017",
+      "coverage_pct": 45.7,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 88.84
+    },
+    {
+      "id": "48bc71d2-4ca68987",
+      "coverage_pct": 87.85,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 82.81
+    },
+    {
+      "id": "4a9fd9e6-470b727b",
+      "coverage_pct": 92.03,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.16
+    },
+    {
+      "id": "4b94bae4-48184270",
+      "coverage_pct": 93.58,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 85.94
+    },
+    {
+      "id": "4bdd2193-546f8f2c",
+      "coverage_pct": 88.43,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 89.41
+    },
+    {
+      "id": "4d46af79-08843ce0",
+      "coverage_pct": 89.51,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 87.42
+    },
+    {
+      "id": "4d70ad1a-2ab4ab95",
+      "coverage_pct": 86.9,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 96.52
+    },
+    {
+      "id": "4e211cbe-00000000",
+      "coverage_pct": 98.67,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 90.83
+    },
+    {
+      "id": "4e79e7cc-5d215a40",
+      "coverage_pct": 99.12,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.11
+    },
+    {
+      "id": "5358efb3-dacc8972",
+      "coverage_pct": 60.7,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 73.47
+    },
+    {
+      "id": "53dac4fb-804cd054",
+      "coverage_pct": 44.46,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 59.53
+    },
+    {
+      "id": "53ea31c2-31ee487f",
+      "coverage_pct": 76.41,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 85.9
+    },
+    {
+      "id": "5561a79a-4535d2c3",
+      "coverage_pct": 85.06,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 96.68
+    },
+    {
+      "id": "575a2428-b7242c11",
+      "coverage_pct": 80.45,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 88.67
+    },
+    {
+      "id": "580b24f0-8bc3b6f6",
+      "coverage_pct": 76.91,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 89.17
+    },
+    {
+      "id": "58131720-60ff7a89",
+      "coverage_pct": 84.49,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 64.12
+    },
+    {
+      "id": "5b7f03ae-45fe20ac",
+      "coverage_pct": 30.09,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 89.59
+    },
+    {
+      "id": "5bc2a8ed-e0b203c8",
+      "coverage_pct": 97.45,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 94.32
+    },
+    {
+      "id": "5c2cd8f3-6b02868e",
+      "coverage_pct": 95.78,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 86.86
+    },
+    {
+      "id": "5dbc01d7-7495e270",
+      "coverage_pct": 69.17,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 68.28
+    },
+    {
+      "id": "5dd11e94-8daa369c",
+      "coverage_pct": 99.95,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 86.11
+    },
+    {
+      "id": "5f1285c8-93bb0fa4",
+      "coverage_pct": 95.05,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 96.49
+    },
+    {
+      "id": "5f898e70-931d534c",
+      "coverage_pct": 90.66,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 93.44
+    },
+    {
+      "id": "64001df4-d77f890c",
+      "coverage_pct": 81.92,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 90.38
+    },
+    {
+      "id": "65309093-56d5bcb2",
+      "coverage_pct": 94.5,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 92.21
+    },
+    {
+      "id": "685cfb0f-957b6b86",
+      "coverage_pct": 93.38,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 92.98
+    },
+    {
+      "id": "692f2e19-1f211099",
+      "coverage_pct": 89.32,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 90.83
+    },
+    {
+      "id": "6c2ab388-58f4b8d3",
+      "coverage_pct": 94.79,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 89.41
+    },
+    {
+      "id": "6cf37883-2de58470",
+      "coverage_pct": 100.0,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 95.1
+    },
+    {
+      "id": "6d61d6da-0175a7db",
+      "coverage_pct": 90.38,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 95.69
+    },
+    {
+      "id": "6ea4cd53-edee13a9",
+      "coverage_pct": 98.72,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 90.99
+    },
+    {
+      "id": "6ee57024-3c9e350d",
+      "coverage_pct": 80.45,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 85.57
+    },
+    {
+      "id": "70c36a0b-c0f10000",
+      "coverage_pct": 68.11,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 84.72
+    },
+    {
+      "id": "7291f215-f66e0001",
+      "coverage_pct": 87.58,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 92.35
+    },
+    {
+      "id": "734cfd60-5a113b86",
+      "coverage_pct": 98.17,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 89.05
+    },
+    {
+      "id": "73fd9d6f-ba1ccb6d",
+      "coverage_pct": 89.28,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 83.53
+    },
+    {
+      "id": "740f22fd-36dc0425",
+      "coverage_pct": 96.05,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 83.06
+    },
+    {
+      "id": "74c0248d-0ce30b49",
+      "coverage_pct": 88.57,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 89.9
+    },
+    {
+      "id": "76457fe8-97168b39",
+      "coverage_pct": 79.95,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 66.44
+    },
+    {
+      "id": "76fb546e-d86c57a0",
+      "coverage_pct": 89.59,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 97.95
+    },
+    {
+      "id": "776afc52-b4bd3ae7",
+      "coverage_pct": 72.8,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 96.07
+    },
+    {
+      "id": "78044bf1-003dec89",
+      "coverage_pct": 75.64,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 84.37
+    },
+    {
+      "id": "795fa7c3-3ab2b2d6",
+      "coverage_pct": 42.78,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 95.98
+    },
+    {
+      "id": "7d659512-4c88c7c0",
+      "coverage_pct": 99.36,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 94.0
+    },
+    {
+      "id": "81b47af4-08b8441f",
+      "coverage_pct": 77.81,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 91.86
+    },
+    {
+      "id": "8e50f979-fb5cf7b3",
+      "coverage_pct": 70.11,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 88.47
+    },
+    {
+      "id": "92399a77-e2155d46",
+      "coverage_pct": 32.59,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 80.29
+    },
+    {
+      "id": "9392f6f6-ec0cbf19",
+      "coverage_pct": 76.02,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 97.4
+    },
+    {
+      "id": "9f60f4f1-7de4a3ad",
+      "coverage_pct": 54.27,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 86.48
+    },
+    {
+      "id": "abb39e70-299100eb",
+      "coverage_pct": 78.92,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 86.93
+    },
+    {
+      "id": "abc6aebb-784dd8ed",
+      "coverage_pct": 91.42,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 95.55
+    },
+    {
+      "id": "b4f360ca-78e0a64c",
+      "coverage_pct": 58.91,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 75.65
+    },
+    {
+      "id": "b5a4b486-dde596cb",
+      "coverage_pct": 91.4,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 96.34
+    },
+    {
+      "id": "b9a6cd2a-0cea14f6",
+      "coverage_pct": 77.53,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 90.86
+    },
+    {
+      "id": "bd1e4e5b-2a9ffc3f",
+      "coverage_pct": 64.64,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 95.68
+    },
+    {
+      "id": "bf538a51-8782f04d",
+      "coverage_pct": 81.17,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 83.09
+    },
+    {
+      "id": "c0703477-b5138d5d",
+      "coverage_pct": 43.19,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 92.81
+    },
+    {
+      "id": "c11a0015-fa2086af",
+      "coverage_pct": 75.03,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 93.86
+    },
+    {
+      "id": "c273e0e3-050cf9b4",
+      "coverage_pct": 86.37,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 67.18
+    },
+    {
+      "id": "c4436054-d3c3dccf",
+      "coverage_pct": 85.24,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 93.31
+    },
+    {
+      "id": "c776d10b-ea20be3a",
+      "coverage_pct": 96.47,
+      "matched_official": true,
+      "official_split": "train",
+      "agree_pct": 86.78
+    }
+  ],
+  "preview_paths": [
+    "D:/VisualCode/m33-bdd100k-segmentation/reports/mask_audit_100/previews/audit_53dac4fb-804cd054.png",
+    "D:/VisualCode/m33-bdd100k-segmentation/reports/mask_audit_100/previews/audit_58131720-60ff7a89.png",
+    "D:/VisualCode/m33-bdd100k-segmentation/reports/mask_audit_100/previews/audit_76457fe8-97168b39.png",
+    "D:/VisualCode/m33-bdd100k-segmentation/reports/mask_audit_100/previews/audit_c273e0e3-050cf9b4.png",
+    "D:/VisualCode/m33-bdd100k-segmentation/reports/mask_audit_100/previews/audit_5dbc01d7-7495e270.png",
+    "D:/VisualCode/m33-bdd100k-segmentation/reports/mask_audit_100/previews/audit_5358efb3-dacc8972.png",
+    "D:/VisualCode/m33-bdd100k-segmentation/reports/mask_audit_100/previews/audit_44e5b08d-00d72c3f.png",
+    "D:/VisualCode/m33-bdd100k-segmentation/reports/mask_audit_100/previews/audit_b4f360ca-78e0a64c.png"
+  ]
+}

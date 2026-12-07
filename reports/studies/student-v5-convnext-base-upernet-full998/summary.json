@@ -1,0 +1,19 @@
+{
+  "study": "student-v5-convnext-base-upernet-full998",
+  "config": "configs/study_10k_v5_convnext_base.json",
+  "val_mode": "full10k",
+  "input_size": [
+    512,
+    896
+  ],
+  "train_images": 930,
+  "dev_images": 90,
+  "eval_images": 998,
+  "leaked_removed": 0,
+  "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+  "baseline_miou": 0.45143650066338187,
+  "pilot_student_miou": 0.6029507264424738,
+  "pilot_student_tta_miou": 0.6120562908843815,
+  "student_vs_baseline_pp": 15.151422577909196,
+  "pilot_checkpoint": "D:/AI-Projects/m33-bdd100k-segmentation/checkpoints/studies/student-v5-convnext-base-upernet-full998/pilot_student/best"
+}

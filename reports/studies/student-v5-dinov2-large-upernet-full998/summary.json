@@ -1,0 +1,19 @@
+{
+  "study": "student-v5-dinov2-large-upernet-full998",
+  "config": "configs/study_10k_v5_dinov2_large.json",
+  "val_mode": "full10k",
+  "input_size": [
+    448,
+    896
+  ],
+  "train_images": 930,
+  "dev_images": 90,
+  "eval_images": 998,
+  "leaked_removed": 0,
+  "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+  "baseline_miou": 0.45143650066338187,
+  "pilot_student_miou": 0.6284889104922758,
+  "pilot_student_tta_miou": 0.6422107031864082,
+  "student_vs_baseline_pp": 17.705240982889396,
+  "pilot_checkpoint": "D:/AI-Projects/m33-bdd100k-segmentation/checkpoints/studies/student-v5-dinov2-large-upernet-full998/pilot_student/best"
+}

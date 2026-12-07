@@ -1,0 +1,20 @@
+{
+  "study": "student-100",
+  "val_mode": "split",
+  "input_size": [
+    384,
+    672
+  ],
+  "train_images": 100,
+  "dev_images": 200,
+  "eval_images": 798,
+  "leaked_removed": 0,
+  "eval_fingerprint": "b6715d8f11b9a1d80ca70a18b4f535ae9c49ef91979eebca30c30d22872ecb3a",
+  "baseline_miou": 0.43871255092489736,
+  "pilot_student_miou": 0.489837933487053,
+  "student_vs_baseline_pp": 5.112538256215565,
+  "control_official_miou": 0.4823882258431822,
+  "student_minus_official_pp": 0.7449707643870818,
+  "pilot_checkpoint": "D:/VisualCode/m33-bdd100k-segmentation/checkpoints/studies/student-100/pilot_student/best",
+  "control_checkpoint": "D:/VisualCode/m33-bdd100k-segmentation/checkpoints/studies/student-100/control_official/best"
+}

@@ -1,0 +1,210 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.69925,
+    "dev_miou": 0.455455,
+    "lr": 1.7682926829268292e-05,
+    "seconds": 36.52,
+    "is_best": true
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.6545,
+    "dev_miou": 0.472396,
+    "lr": 3.597560975609756e-05,
+    "seconds": 17.07,
+    "is_best": true
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1.36474,
+    "dev_miou": 0.475042,
+    "lr": 4.999495231822732e-05,
+    "seconds": 16.95,
+    "is_best": true
+  },
+  {
+    "epoch": 4,
+    "train_loss": 1.33499,
+    "dev_miou": 0.473032,
+    "lr": 4.982842942906386e-05,
+    "seconds": 16.94,
+    "is_best": false
+  },
+  {
+    "epoch": 5,
+    "train_loss": 1.05313,
+    "dev_miou": 0.488447,
+    "lr": 4.94099145840366e-05,
+    "seconds": 16.9,
+    "is_best": true
+  },
+  {
+    "epoch": 6,
+    "train_loss": 1.05583,
+    "dev_miou": 0.496036,
+    "lr": 4.8745171742502484e-05,
+    "seconds": 17.25,
+    "is_best": true
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.90847,
+    "dev_miou": 0.499107,
+    "lr": 4.7840906306788904e-05,
+    "seconds": 18.01,
+    "is_best": true
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.92852,
+    "dev_miou": 0.487142,
+    "lr": 4.670623979453902e-05,
+    "seconds": 18.0,
+    "is_best": false
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.87233,
+    "dev_miou": 0.488872,
+    "lr": 4.5352617828024576e-05,
+    "seconds": 18.02,
+    "is_best": false
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.87643,
+    "dev_miou": 0.498987,
+    "lr": 4.379369467972143e-05,
+    "seconds": 17.93,
+    "is_best": false
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.85098,
+    "dev_miou": 0.498114,
+    "lr": 4.204519553876095e-05,
+    "seconds": 17.94,
+    "is_best": false
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.81727,
+    "dev_miou": 0.498142,
+    "lr": 4.012475788760505e-05,
+    "seconds": 18.06,
+    "is_best": false
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.78296,
+    "dev_miou": 0.497842,
+    "lr": 3.80517535890119e-05,
+    "seconds": 17.95,
+    "is_best": false
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.80678,
+    "dev_miou": 0.497439,
+    "lr": 3.5847093477938956e-05,
+    "seconds": 17.9,
+    "is_best": false
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.77129,
+    "dev_miou": 0.499895,
+    "lr": 3.3533016429506395e-05,
+    "seconds": 18.24,
+    "is_best": true
+  },
+  {
+    "epoch": 16,
+    "train_loss": 0.77577,
+    "dev_miou": 0.503616,
+    "lr": 3.113286503073703e-05,
+    "seconds": 18.44,
+    "is_best": true
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.7522,
+    "dev_miou": 0.505437,
+    "lr": 2.867085011891987e-05,
+    "seconds": 18.28,
+    "is_best": true
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.74281,
+    "dev_miou": 0.506219,
+    "lr": 2.6171806561748502e-05,
+    "seconds": 18.34,
+    "is_best": true
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.75668,
+    "dev_miou": 0.504341,
+    "lr": 2.366094274273233e-05,
+    "seconds": 18.27,
+    "is_best": false
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.73705,
+    "dev_miou": 0.502786,
+    "lr": 2.1163586278874227e-05,
+    "seconds": 18.32,
+    "is_best": false
+  },
+  {
+    "epoch": 21,
+    "train_loss": 0.71996,
+    "dev_miou": 0.502675,
+    "lr": 1.8704928535614766e-05,
+    "seconds": 18.27,
+    "is_best": false
+  },
+  {
+    "epoch": 22,
+    "train_loss": 0.76444,
+    "dev_miou": 0.500085,
+    "lr": 1.6309770516174772e-05,
+    "seconds": 18.46,
+    "is_best": false
+  },
+  {
+    "epoch": 23,
+    "train_loss": 0.71735,
+    "dev_miou": 0.501037,
+    "lr": 1.4002272688564636e-05,
+    "seconds": 18.15,
+    "is_best": false
+  },
+  {
+    "epoch": 24,
+    "train_loss": 0.71611,
+    "dev_miou": 0.50092,
+    "lr": 1.1805711273808406e-05,
+    "seconds": 17.9,
+    "is_best": false
+  },
+  {
+    "epoch": 25,
+    "train_loss": 0.7166,
+    "dev_miou": 0.501866,
+    "lr": 9.742243453755202e-06,
+    "seconds": 18.07,
+    "is_best": false
+  },
+  {
+    "epoch": 26,
+    "train_loss": 0.69025,
+    "dev_miou": 0.501105,
+    "lr": 7.832683866876561e-06,
+    "seconds": 18.97,
+    "is_best": false
+  }
+]

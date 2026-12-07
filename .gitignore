@@ -1,0 +1,48 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# OS & Editor
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Raw Official BDD100K Dataset (download locally; locked SHA-256 split in data/splits/ is tracked)
+data/bdd100k/
+
+# Legacy intermediate Copy-Paste image folders (superseded by data/student_masks/v6_extra_images/ & Release v6.0.0)
+data/student_masks/aug_copypaste_v4/
+data/student_masks/aug_copypaste_v5/
+data/student_masks/student_batch01_cvat.zip
+data/student_masks/student_batch01_polygons.json
+data/student_masks/student_100_polygons.json
+data/student_masks/student_curated_274_cvat.zip
+data/student_masks/student_curated_274_plus_cp96_cvat.zip
+data/student_masks/student_curated_900_cvat.zip
+
+# Unpacked temporary mask caches & legacy per-image overlays
+reports/studies/*/imported_student_masks/
+reports/data_audit_v3/review_overlays/
+reports/mask_audit_v3/imported_masks/
+reports/mask_audit_100/imported_masks/
+
+# Large binary model weights & HF cache (keep lightweight JSON metadata & training curves tracked!)
+checkpoints/.cache/
+checkpoints/**/*.safetensors
+checkpoints/**/*.bin
+checkpoints/**/*.pt
+checkpoints/**/*.pth
+checkpoints/**/*.onnx
+
+# Exported demo videos & local agent scratch notes
+*.mp4
+*.avi
+*.mov
+AGENTS.md
+

@@ -1,0 +1,49 @@
+{
+  "label": "student-100 · Mask chính thức",
+  "device": "cuda",
+  "best_epoch": 12,
+  "best_dev_miou": 0.4638363530230708,
+  "total_seconds": 343.68,
+  "model": {
+    "source": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+    "revision": "21b3847fae21ddee674abd31129307b6a1235bd9",
+    "input_size": [
+      384,
+      672
+    ],
+    "device": "auto"
+  },
+  "training": {
+    "epochs": 20,
+    "patience": 6,
+    "batch_size": 4,
+    "grad_accum_steps": 2,
+    "learning_rate": 4e-05,
+    "decode_head_lr_mult": 3.0,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "dice_weight": 0.25,
+    "ema_decay": 0.97,
+    "amp": true,
+    "num_workers": 2,
+    "augmentations": {
+      "horizontal_flip": true,
+      "scale_range": [
+        0.85,
+        1.15
+      ],
+      "color_jitter": 0.2,
+      "night_darken_prob": 0.15,
+      "rain_glare_prob": 0.1
+    }
+  },
+  "splits": {
+    "train_count": 100,
+    "dev_count": 200,
+    "eval_count": 798,
+    "train_fingerprint": "0853fb9d081066abcde03b379851286e170b60f2a844f4b3554b51a8cd744628",
+    "eval_fingerprint": "b6715d8f11b9a1d80ca70a18b4f535ae9c49ef91979eebca30c30d22872ecb3a"
+  },
+  "best_checkpoint": "D:/VisualCode/m33-bdd100k-segmentation/checkpoints/studies/student-100/control_official/best"
+}

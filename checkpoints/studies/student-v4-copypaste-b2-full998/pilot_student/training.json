@@ -1,0 +1,69 @@
+{
+  "label": "student-v4-copypaste-b2-full998 · Mask học viên",
+  "device": "cuda",
+  "best_epoch": 15,
+  "best_dev_miou": 0.6962096752275627,
+  "total_seconds": 1378.21,
+  "model": {
+    "source": "nvidia/segformer-b2-finetuned-cityscapes-1024-1024",
+    "revision": null,
+    "input_size": [
+      512,
+      896
+    ],
+    "device": "auto"
+  },
+  "training": {
+    "epochs": 30,
+    "patience": 7,
+    "batch_size": 1,
+    "grad_accum_steps": 8,
+    "learning_rate": 3.5e-05,
+    "decode_head_lr_mult": 3.5,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.08,
+    "max_grad_norm": 1.0,
+    "dice_weight": 0.25,
+    "label_smoothing": 0.02,
+    "class_weight_power": 0.0,
+    "class_weight_bounds": [
+      0.65,
+      2.2
+    ],
+    "repeat_factor_threshold": 0.0,
+    "repeat_factor_max": 1.0,
+    "ema_decay": 0.985,
+    "amp": true,
+    "num_workers": 2,
+    "augmentations": {
+      "horizontal_flip": true,
+      "scale_range": [
+        0.8,
+        1.25
+      ],
+      "color_jitter": 0.2,
+      "night_darken_prob": 0.15,
+      "rain_glare_prob": 0.12,
+      "snow_haze_prob": 0.08,
+      "copy_paste_prob": 0.0,
+      "copy_paste_blend": true,
+      "copy_paste_single_instance": true,
+      "copy_paste_rotate_deg": 4.0,
+      "copy_paste_feather": true,
+      "copy_paste_pools": [
+        "train",
+        "rider+bicycle",
+        "rider+motorcycle",
+        "traffic_light"
+      ]
+    }
+  },
+  "splits": {
+    "train_count": 329,
+    "dev_count": 41,
+    "eval_count": 998,
+    "train_fingerprint": "4ccbf6c93ef1b3590bec373a0fe8b7d6cb9d368ed65c718cb632d888d4f28a17",
+    "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf"
+  },
+  "best_checkpoint": "D:/AI-Projects/m33-bdd100k-segmentation/checkpoints/studies/student-v4-copypaste-b2-full998/pilot_student/best"
+}

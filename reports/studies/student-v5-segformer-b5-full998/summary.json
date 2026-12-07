@@ -1,0 +1,22 @@
+{
+  "study": "student-v5-segformer-b5-full998",
+  "config": "D:\\AI-Projects\\m33-bdd100k-segmentation\\configs\\study_10k_v5_segformer_b5.json",
+  "val_mode": "full10k",
+  "input_size": [
+    512,
+    896
+  ],
+  "train_images": 930,
+  "dev_images": 90,
+  "eval_images": 998,
+  "leaked_removed": 0,
+  "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+  "baseline_miou": 0.55505370765642,
+  "pilot_student_miou": 0.6251063706868007,
+  "pilot_student_tta_miou": 0.6374393134998936,
+  "student_vs_baseline_pp": 7.005266303038072,
+  "control_official_miou": null,
+  "student_minus_official_pp": null,
+  "pilot_checkpoint": "D:/AI-Projects/m33-bdd100k-segmentation/checkpoints/studies/student-v5-segformer-b5-full998/pilot_student/best",
+  "control_checkpoint": null
+}

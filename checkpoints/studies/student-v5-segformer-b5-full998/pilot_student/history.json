@@ -1,0 +1,106 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.86293,
+    "dev_miou": 0.617992,
+    "lr": 2.2285714285714283e-05,
+    "seconds": 304.17,
+    "is_best": true
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.59147,
+    "dev_miou": 0.649903,
+    "lr": 3.191126252804839e-05,
+    "seconds": 294.79,
+    "is_best": true
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.51472,
+    "dev_miou": 0.663644,
+    "lr": 3.1308690579049985e-05,
+    "seconds": 295.03,
+    "is_best": true
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.48036,
+    "dev_miou": 0.678462,
+    "lr": 3.015708403565064e-05,
+    "seconds": 295.11,
+    "is_best": true
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.45521,
+    "dev_miou": 0.691821,
+    "lr": 2.8497744394421865e-05,
+    "seconds": 295.34,
+    "is_best": true
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.43507,
+    "dev_miou": 0.693842,
+    "lr": 2.639018261498434e-05,
+    "seconds": 294.88,
+    "is_best": true
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.42711,
+    "dev_miou": 0.687121,
+    "lr": 2.3909984804508582e-05,
+    "seconds": 295.23,
+    "is_best": false
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.41512,
+    "dev_miou": 0.699495,
+    "lr": 2.1146101379222363e-05,
+    "seconds": 295.28,
+    "is_best": true
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.40618,
+    "dev_miou": 0.69566,
+    "lr": 1.819765692509453e-05,
+    "seconds": 295.88,
+    "is_best": false
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.40025,
+    "dev_miou": 0.691723,
+    "lr": 1.5170395169625921e-05,
+    "seconds": 295.28,
+    "is_best": false
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.39335,
+    "dev_miou": 0.695965,
+    "lr": 1.2172886563141901e-05,
+    "seconds": 294.9,
+    "is_best": false
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.38916,
+    "dev_miou": 0.696543,
+    "lr": 9.31263448181147e-06,
+    "seconds": 295.32,
+    "is_best": false
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.38649,
+    "dev_miou": 0.698576,
+    "lr": 6.692219700472842e-06,
+    "seconds": 295.16,
+    "is_best": false
+  }
+]

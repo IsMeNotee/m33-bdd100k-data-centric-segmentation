@@ -1,0 +1,20 @@
+{
+  "kind": "ensemble",
+  "members": [
+    {
+      "path": "checkpoints/studies/student-v5-segformer-b5-full998/pilot_student/best",
+      "arch": "SegFormer-B5 (85M)",
+      "weight": 0.5
+    },
+    {
+      "path": "checkpoints/studies/student-v5-dinov2-large-upernet-full998/pilot_student/best",
+      "arch": "DINOv2-Large UPerNet (339M)",
+      "weight": 0.25
+    },
+    {
+      "path": "checkpoints/studies/student-v5-convnext-base-upernet-full998/pilot_student/best",
+      "arch": "ConvNeXt-Base UPerNet (122M)",
+      "weight": 0.25
+    }
+  ]
+}
