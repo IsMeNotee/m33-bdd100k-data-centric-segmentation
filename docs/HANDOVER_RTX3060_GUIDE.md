@@ -86,6 +86,6 @@ $ST_IMGS = "data\student_masks\v6_extra_images"
 ## 5. Quy Ước Báo Cáo & Cập Nhật Kết Quả Lên GitHub Sau Khi Train Xong
 
 Khi cả 3 kiến trúc `v6` và bản `658M Ensemble` chạy xong:
-1. Toàn bộ báo cáo tự động sinh nằm tại `reports/studies/student-v6-*/` (`summary.json`, `per_class_iou.csv`, `report.md`, `examples/`).
+1. Toàn bộ báo cáo tự động sinh nằm tại `reports/studies/student-v6-*/` (`summary.json`, `per_class_3way.csv`, `study_report.md`, `examples/`).
 2. Chỉ cần `git add reports/studies/student-v6-* checkpoints/studies/student-v6-*/pilot_student/*.json` (`.gitignore` đã tự động loại bỏ các tệp trọng số `.safetensors` nặng trên 100 MB) rồi commit & push để cập nhật bảng xếp hạng trên trang chủ GitHub!
 3. Các trọng số nặng `best/*.safetensors` có thể nén lại và đính kèm thêm vào mục **GitHub Releases** (hỗ trợ tối đa `2 GB / tệp`).

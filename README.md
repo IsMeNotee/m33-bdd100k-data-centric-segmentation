@@ -4,7 +4,7 @@
 
 **Hệ thống Tái cấu trúc Dữ liệu, Kiểm định Nhãn Kép (Dual-AI + Human QA) & Huấn luyện Đa Kiến Trúc Cho Bài Toán Phân Đoạn Ngữ Nghĩa Đường Phố Tự Hành**
 
-[![Dataset v5 SOTA](https://img.shields.io/badge/v5_Trained_998_Val-65.97%25_mIoU_(19_cls)_|_69.64%25_(18_cls)-10B981?style=for-the-badge)](reports/studies/student-v5-sota-ensemble-full998/report.md)
+[![Dataset v5 SOTA](https://img.shields.io/badge/v5_Trained_998_Val-65.97%25_mIoU_(19_cls)_|_69.64%25_(18_cls)-10B981?style=for-the-badge)](reports/studies/student-v5-sota-ensemble-full998/study_report.md)
 [![Dataset v6 Ready](https://img.shields.io/badge/v6_Staged_for_RTX_3060-1%2C245_Images_|_94.78%25_GT_Agree-2563EB?style=for-the-badge)](docs/DATA_CARD_V6.md)
 [![Zero Leakage](https://img.shields.io/badge/Val_Leakage_Audit-0.00%25_(SHA--256_Locked)-8B5CF6?style=for-the-badge)](data/splits/bdd10k_val_locked.json)
 [![Data Included](https://img.shields.io/badge/CVAT_Datasets_Included-v2_+_v5_+_v6_In_Repo_%26_Release-F59E0B?style=for-the-badge)](data/student_masks)
