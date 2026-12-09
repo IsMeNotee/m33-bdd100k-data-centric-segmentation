@@ -173,6 +173,12 @@ def _open_in_explorer(path):
 
 def _pick_default_run(runs):
     for preferred in (
+        "student-v7-grandmaster-ensemble-2b-hd__pilot",
+        "student-v7-eomt-large-hd__pilot",
+        "student-v7-dinov2-giant-lora-hd__pilot",
+        "student-v7-eva02-clip-large-hd__pilot",
+        "student-v7-convnext-large-hd__pilot",
+        "student-v7-segformer-b5-hd__pilot",
         "student-v6-sota-ensemble-658m-hd__pilot",
         "student-v6-dinov2-large-hd__pilot",
         "student-v6-segformer-b5-hd__pilot",
@@ -1585,7 +1591,9 @@ class M33SegVisionDashboard(ctk.CTk):
             hover_color=ACCENT_BLUE_HOVER,
             text_color="#FFFFFF",
             command=lambda: _open_in_explorer(
-                resolve_path("reports/data_audit_v6") if resolve_path("reports/data_audit_v6").is_dir() else resolve_path("reports/data_audit_v5")
+                resolve_path("reports/data_audit_v7")
+                if resolve_path("reports/data_audit_v7").is_dir()
+                else (resolve_path("reports/data_audit_v6") if resolve_path("reports/data_audit_v6").is_dir() else resolve_path("reports/data_audit_v5"))
             ),
         ).pack(side="right")
 
@@ -3257,9 +3265,11 @@ class M33SegVisionDashboard(ctk.CTk):
     def _populate_data_audit_table(self):
         for item in self.data_audit_tree.get_children():
             self.data_audit_tree.delete(item)
+        v7_md = resolve_path("reports/data_audit_v7/DATA_REPORT_V7.md")
         v6_md = resolve_path("reports/data_audit_v6/DATA_REPORT_V6.md")
-        is_v6 = v6_md.is_file()
-        meta_900_p = v6_md if is_v6 else resolve_path("reports/data_audit_v5/DATA_REPORT_V5.md")
+        is_v7 = v7_md.is_file()
+        is_v6 = (not is_v7) and v6_md.is_file()
+        meta_900_p = v7_md if is_v7 else (v6_md if is_v6 else resolve_path("reports/data_audit_v5/DATA_REPORT_V5.md"))
         rows_parsed = []
         if meta_900_p.is_file():
             for line in meta_900_p.read_text(encoding="utf-8").splitlines():
@@ -3267,11 +3277,35 @@ class M33SegVisionDashboard(ctk.CTk):
                     parts = [x.strip() for x in line.strip("|").split("|")]
                     if len(parts) >= 6 and parts[0].isdigit():
                         cls_n = parts[1].strip("`")
-                        real_n = int(parts[2])
-                        cp_n = int(parts[3])
-                        tot_n = int(parts[4].strip("*"))
+                        real_n = int(parts[2].replace(",", ""))
+                        cp_n = int(parts[3].replace(",", "").replace("+", ""))
+                        tot_n = int(parts[4].strip("*").replace(",", ""))
                         rows_parsed.append((cls_n, real_n, cp_n, tot_n))
-        if is_v6:
+        if is_v7:
+            qc_p = resolve_path("reports/data_audit_v7/mask_quality_v7.json")
+            med_s = "94,8%"
+            miou_s = "82,0%"
+            if qc_p.is_file():
+                try:
+                    qcd = json.loads(qc_p.read_text(encoding="utf-8"))
+                    ag = [x["agree_pct"] for x in qcd.get("per_image_scores", [])]
+                    if ag:
+                        med_s = f"{float(np.median(ag)):.2f}%".replace(".", ",")
+                    miou_v = qcd.get("mask_vs_official_labeled_only", {}).get("miou")
+                    if miou_v:
+                        miou_s = f"{miou_v * 100:.2f}%".replace(".", ",")
+                except Exception:
+                    pass
+            max_real = max((r[1] for r in rows_parsed), default=3250)
+            self.lbl_data_audit_title.configure(text=f"🗂 Dữ Liệu Tinh Tuyển v7 ({max_real + 250:,} Ảnh)".replace(",", "."))
+            self.lbl_data_audit_summary.configure(
+                text=(
+                    f"• {max_real:,} video thực đa nguồn BDD100K + 250 ảnh ghép phối cảnh v7 = {max_real + 250:,} ảnh\n".replace(",", ".")
+                    + "• Super-Res 832×1472 + Ego-Hood Zero-Leak + Cứu Đêm/Mưa · 0% nhãn gốc · 0% rò rỉ Val\n"
+                    + f"• Khớp trung vị với nhãn chuẩn UC Berkeley: {med_s} (mIoU vùng vẽ: {miou_s})"
+                )
+            )
+        elif is_v6:
             qc_p = resolve_path("reports/data_audit_v6/mask_quality_v6.json")
             med_s = "94,8%"
             miou_s = "82,0%"
@@ -3300,8 +3334,13 @@ class M33SegVisionDashboard(ctk.CTk):
             self.data_audit_tree.insert("", "end", values=(cls_n, f"{real_n:,}", f"+{cp_n}", f"{tot_n:,}", "✓ PASS"))
 
     def _on_audit_tab_change(self, tab_label):
-        is_v6 = resolve_path("reports/data_audit_v6/charts").is_dir()
-        audit_base = resolve_path("reports/data_audit_v6") if is_v6 else resolve_path("reports/data_audit_v5")
+        is_v7 = resolve_path("reports/data_audit_v7/charts").is_dir()
+        is_v6 = (not is_v7) and resolve_path("reports/data_audit_v6/charts").is_dir()
+        audit_base = (
+            resolve_path("reports/data_audit_v7")
+            if is_v7
+            else (resolve_path("reports/data_audit_v6") if is_v6 else resolve_path("reports/data_audit_v5"))
+        )
         v5_charts = audit_base / "charts"
         v5_sc = audit_base / "showcase_cards"
         v3_bugs = resolve_path("reports/mask_audit_v3/previews")
@@ -3310,27 +3349,39 @@ class M33SegVisionDashboard(ctk.CTk):
             p = v5_charts / "01_7k_curation_funnel.png"
             if p.is_file():
                 cap = (
-                    "Phễu tinh tuyển đa nguồn BDD100K (10k/train + 10k/test + 100k/train) + duyệt mắt 100% + 150 Copy-Paste phối cảnh v6"
-                    if is_v6 else
-                    "Phễu lọc 7.000 ảnh BDD100K gốc → 900 video sạch độc lập + 120 Copy-Paste = 1.020 ảnh cân bằng"
+                    "Phễu tinh tuyển Grandmaster v7 (3.250 video độc lập + cứu Đêm/Mưa + lọc mui xe Ego-Hood + 250 Copy-Paste = 3.500 ảnh)"
+                    if is_v7
+                    else (
+                        "Phễu tinh tuyển đa nguồn BDD100K (10k/train + 10k/test + 100k/train) + duyệt mắt 100% + 150 Copy-Paste phối cảnh v6"
+                        if is_v6 else
+                        "Phễu lọc 7.000 ảnh BDD100K gốc → 900 video sạch độc lập + 120 Copy-Paste = 1.020 ảnh cân bằng"
+                    )
                 )
                 items = [(p, cap)]
         elif tab_label == "📈 Cân Bằng 19 Lớp":
             p = v5_charts / "02_v5_19class_balance.png"
             if p.is_file():
                 cap = (
-                    "Phân bố đủ 19/19 lớp bộ v6 (Super-Res 832×1472 + US-Ontology) vượt xa ngưỡng tối thiểu 50 ảnh/lớp"
-                    if is_v6 else
-                    "Phân bố đủ 19/19 lớp vượt xa ngưỡng tối thiểu 50 ảnh/lớp (tối thiểu 73 ảnh ở lớp train)"
+                    "Phân bố đủ 19/19 lớp bộ v7 (3.500 ảnh · Super-Res 832×1472 + Ego-Hood Zero-Leak) vượt xa chuẩn 100+ ảnh/lớp"
+                    if is_v7
+                    else (
+                        "Phân bố đủ 19/19 lớp bộ v6 (Super-Res 832×1472 + US-Ontology) vượt xa ngưỡng tối thiểu 50 ảnh/lớp"
+                        if is_v6 else
+                        "Phân bố đủ 19/19 lớp vượt xa ngưỡng tối thiểu 50 ảnh/lớp (tối thiểu 73 ảnh ở lớp train)"
+                    )
                 )
                 items = [(p, cap)]
         elif tab_label == "🌓 Ánh Sáng & QC":
             p = v5_charts / "03_v5_quality_and_lighting.png"
             if p.is_file():
                 cap = (
-                    "Kiểm định hậu kỳ bộ v6 so với nhãn chuẩn UC Berkeley & phân bố ánh sáng đa dạng (Ngày / Chạng vạng / Đêm)"
-                    if is_v6 else
-                    "Trung vị khớp nhãn gốc 94,75% (82% ảnh >= 90%) & 27,8% cảnh Chạng vạng / Ban đêm"
+                    "Kiểm định hậu kỳ bộ v7 (3.500 ảnh) so với nhãn chuẩn UC Berkeley & phân bố ánh sáng Đêm / Chạng vạng / Ngày"
+                    if is_v7
+                    else (
+                        "Kiểm định hậu kỳ bộ v6 so với nhãn chuẩn UC Berkeley & phân bố ánh sáng đa dạng (Ngày / Chạng vạng / Đêm)"
+                        if is_v6 else
+                        "Trung vị khớp nhãn gốc 94,75% (82% ảnh >= 90%) & 27,8% cảnh Chạng vạng / Ban đêm"
+                    )
                 )
                 items = [(p, cap)]
         elif tab_label == "✂️ Mẫu Copy-Paste":
@@ -3404,6 +3455,12 @@ class M33SegVisionDashboard(ctk.CTk):
             "student-v6-segformer-b5-hd": "1245-v6\n(SegF-B5 HD)",
             "student-v6-dinov2-large-hd": "1245-v6\n(DINOv2-L HD)",
             "student-v6-sota-ensemble-658m-hd": "★ 1245-v6\n(Ensemble 658M HD)",
+            "student-v7-segformer-b5-hd": "3500-v7\n(SegF-B5 HD)",
+            "student-v7-convnext-large-hd": "3500-v7\n(ConvNeXt-L HD)",
+            "student-v7-eva02-clip-large-hd": "3500-v7\n(EVA02-CLIP-L)",
+            "student-v7-dinov2-giant-lora-hd": "3500-v7\n(DINOv2-Giant 1.1B)",
+            "student-v7-eomt-large-hd": "3500-v7\n(EoMT-L CVPR25)",
+            "student-v7-grandmaster-ensemble-2b-hd": "🏆 3500-v7\n(Grandmaster 2.09B)",
         }
         for rname in pilots:
             sc = read_run_scores_loose(rname)

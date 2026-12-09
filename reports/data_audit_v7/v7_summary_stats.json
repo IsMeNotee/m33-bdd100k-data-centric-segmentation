@@ -1,0 +1,181 @@
+{
+  "total_images": 3500,
+  "real_images": 3250,
+  "copypaste_images": 250,
+  "real_train": 2990,
+  "real_dev": 260,
+  "source_splits": {
+    "10k_train": 2463,
+    "10k_test": 772,
+    "100k_train_extra": 15
+  },
+  "lighting": {
+    "day": 2111,
+    "dusk": 886,
+    "night": 253
+  },
+  "mean_coverage_pct": 89.09,
+  "qc_matched_10k_train": 2463,
+  "qc_median_agree_pct": 94.54,
+  "qc_mean_agree_pct": 91.7,
+  "qc_ge90_count": 1960,
+  "qc_ge90_pct": 79.6,
+  "qc_labeled_miou_pct": 61.19,
+  "ego_hood_255_pct": 92.7,
+  "ego_hood_car_leak_pct": 0.44,
+  "cvat_zip_mb": 38.54,
+  "per_class": [
+    {
+      "id": 0,
+      "name": "road",
+      "real": 3244,
+      "cp": 250,
+      "total": 3494,
+      "pixel_share_pct": 25.842
+    },
+    {
+      "id": 1,
+      "name": "sidewalk",
+      "real": 3098,
+      "cp": 233,
+      "total": 3331,
+      "pixel_share_pct": 3.008
+    },
+    {
+      "id": 2,
+      "name": "building",
+      "real": 3200,
+      "cp": 241,
+      "total": 3441,
+      "pixel_share_pct": 19.328
+    },
+    {
+      "id": 3,
+      "name": "wall",
+      "real": 1776,
+      "cp": 146,
+      "total": 1922,
+      "pixel_share_pct": 0.927
+    },
+    {
+      "id": 4,
+      "name": "fence",
+      "real": 2262,
+      "cp": 170,
+      "total": 2432,
+      "pixel_share_pct": 1.554
+    },
+    {
+      "id": 5,
+      "name": "pole",
+      "real": 3222,
+      "cp": 246,
+      "total": 3468,
+      "pixel_share_pct": 1.329
+    },
+    {
+      "id": 6,
+      "name": "traffic light",
+      "real": 2104,
+      "cp": 160,
+      "total": 2264,
+      "pixel_share_pct": 0.202
+    },
+    {
+      "id": 7,
+      "name": "traffic sign",
+      "real": 2979,
+      "cp": 224,
+      "total": 3203,
+      "pixel_share_pct": 0.479
+    },
+    {
+      "id": 8,
+      "name": "vegetation",
+      "real": 3180,
+      "cp": 243,
+      "total": 3423,
+      "pixel_share_pct": 16.502
+    },
+    {
+      "id": 9,
+      "name": "terrain",
+      "real": 1655,
+      "cp": 127,
+      "total": 1782,
+      "pixel_share_pct": 0.896
+    },
+    {
+      "id": 10,
+      "name": "sky",
+      "real": 3174,
+      "cp": 244,
+      "total": 3418,
+      "pixel_share_pct": 17.428
+    },
+    {
+      "id": 11,
+      "name": "person",
+      "real": 2038,
+      "cp": 167,
+      "total": 2205,
+      "pixel_share_pct": 0.457
+    },
+    {
+      "id": 12,
+      "name": "rider",
+      "real": 477,
+      "cp": 166,
+      "total": 643,
+      "pixel_share_pct": 0.063
+    },
+    {
+      "id": 13,
+      "name": "car",
+      "real": 3209,
+      "cp": 245,
+      "total": 3454,
+      "pixel_share_pct": 9.549
+    },
+    {
+      "id": 14,
+      "name": "truck",
+      "real": 1478,
+      "cp": 117,
+      "total": 1595,
+      "pixel_share_pct": 1.427
+    },
+    {
+      "id": 15,
+      "name": "bus",
+      "real": 816,
+      "cp": 53,
+      "total": 869,
+      "pixel_share_pct": 0.742
+    },
+    {
+      "id": 16,
+      "name": "train",
+      "real": 23,
+      "cp": 81,
+      "total": 104,
+      "pixel_share_pct": 0.09
+    },
+    {
+      "id": 17,
+      "name": "motorcycle",
+      "real": 406,
+      "cp": 136,
+      "total": 542,
+      "pixel_share_pct": 0.087
+    },
+    {
+      "id": 18,
+      "name": "bicycle",
+      "real": 643,
+      "cp": 153,
+      "total": 796,
+      "pixel_share_pct": 0.091
+    }
+  ]
+}

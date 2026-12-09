@@ -16,9 +16,11 @@ Desktop.ini
 # Raw Official BDD100K Dataset (download locally; locked SHA-256 split in data/splits/ is tracked)
 data/bdd100k/
 
-# Legacy intermediate Copy-Paste image folders (superseded by data/student_masks/v6_extra_images/ & Release v6.0.0)
+# Legacy intermediate Copy-Paste image folders (superseded by data/student_masks/v6_extra_images/, v7_extra_images/ & Release v7.0.0)
 data/student_masks/aug_copypaste_v4/
 data/student_masks/aug_copypaste_v5/
+data/student_masks/v6_all_1250_images/
+data/student_masks/v7_all_3500_images/
 data/student_masks/student_batch01_cvat.zip
 data/student_masks/student_batch01_polygons.json
 data/student_masks/student_100_polygons.json

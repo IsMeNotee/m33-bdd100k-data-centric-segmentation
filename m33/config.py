@@ -30,10 +30,10 @@ def write_json(path, payload):
 def load_config(path=DEFAULT_CONFIG_PATH):
     cfg = read_json(resolve_path(path))
     h, w = int(cfg["model"]["input_size"][0]), int(cfg["model"]["input_size"][1])
-    valid_h = h >= 64 and (h % 32 == 0 or h % 14 == 0)
-    valid_w = w >= 64 and (w % 32 == 0 or w % 14 == 0)
+    valid_h = h >= 64 and (h % 32 == 0 or h % 16 == 0 or h % 14 == 0)
+    valid_w = w >= 64 and (w % 32 == 0 or w % 16 == 0 or w % 14 == 0)
     if not (valid_h and valid_w):
-        raise ValueError(f"model.input_size phải là bội số của 32 hoặc 14 (>= 64), nhận được: {[h, w]}")
+        raise ValueError(f"model.input_size phải là bội số của 32, 16 hoặc 14 (>= 64), nhận được: {[h, w]}")
     cfg["model"]["input_size"] = [h, w]
     return cfg
 

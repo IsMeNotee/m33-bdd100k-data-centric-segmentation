@@ -158,6 +158,53 @@ class ModelEMA:
             del backup
 
 
+class LovaszSoftmaxLoss(nn.Module):
+    """Differentiable Lovasz-Softmax direct IoU surrogate loss (strictly ignores unlabeled 255 pixels)."""
+
+    def __init__(self, ignore_index=IGNORE):
+        super().__init__()
+        self.ignore_index = ignore_index
+
+    @staticmethod
+    def _lovasz_grad(gt_sorted: torch.Tensor) -> torch.Tensor:
+        gts = gt_sorted.sum()
+        intersection = gts - gt_sorted.float().cumsum(0)
+        union = gts + (1.0 - gt_sorted).float().cumsum(0)
+        jaccard = 1.0 - intersection / union.clamp(min=1e-6)
+        if gt_sorted.numel() > 1:
+            jaccard[1:] = jaccard[1:] - jaccard[:-1]
+        return jaccard
+
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        valid = targets != self.ignore_index
+        if not valid.any():
+            return logits.sum() * 0.0
+        # Subsample slightly at 1/2 grid if huge HD tensor so Lovasz sort stays fast & crisp!
+        if logits.shape[-2] > 384:
+            logits_s = F.interpolate(logits.float(), scale_factor=0.5, mode="bilinear", align_corners=False)
+            targets_s = F.interpolate(targets.unsqueeze(1).float(), size=logits_s.shape[-2:], mode="nearest").squeeze(1).long()
+        else:
+            logits_s = logits.float()
+            targets_s = targets
+        valid_s = targets_s != self.ignore_index
+        if not valid_s.any():
+            return logits.sum() * 0.0
+        probs = F.softmax(logits_s, dim=1).permute(0, 2, 3, 1)[valid_s]  # [N, C]
+        lbls = targets_s[valid_s]                                        # [N]
+        losses = []
+        for c in range(probs.shape[1]):
+            fg = (lbls == c).float()
+            if fg.sum() == 0:
+                continue
+            errors = (fg - probs[:, c]).abs()
+            err_sorted, perm = torch.sort(errors, dim=0, descending=True)
+            fg_sorted = fg[perm]
+            losses.append(torch.dot(err_sorted, self._lovasz_grad(fg_sorted)))
+        if not losses:
+            return logits.sum() * 0.0
+        return torch.stack(losses).mean()
+
+
 class SoftDiceLoss(nn.Module):
     """Multi-class Soft Dice loss strictly ignoring unlabeled (255) pixels."""
 
@@ -425,7 +472,7 @@ def _make_bn_1x1_safe(model):
 
 
 def _configure_backbone_and_memory(model, tcfg):
-    """Configure optional layer freezing and gradient checkpointing to fit large models cleanly in 6 GB VRAM."""
+    """Configure optional layer freezing and gradient checkpointing across SegFormer, UPerNet, EoMT, Giant-LoRA & EVA-02."""
     _make_bn_1x1_safe(model)
     if getattr(model, "auxiliary_head", None) is not None:
         for p in model.auxiliary_head.parameters():
@@ -441,9 +488,22 @@ def _configure_backbone_and_memory(model, tcfg):
                 if len(parts) > 2 and parts[2].isdigit() and int(parts[2]) < freeze_dino:
                     p.requires_grad_(False)
 
+    freeze_eomt = int(tcfg.get("freeze_eomt_blocks", 0))
+    if freeze_eomt > 0 and hasattr(model, "eomt"):
+        for name, p in model.eomt.named_parameters():
+            if name.startswith("embeddings.patch_embeddings."):
+                p.requires_grad_(False)
+            elif name.startswith("layers."):
+                parts = name.split(".")
+                if len(parts) > 1 and parts[1].isdigit() and int(parts[1]) < freeze_eomt:
+                    p.requires_grad_(False)
+
     if bool(tcfg.get("gradient_checkpointing", False)):
         enabled = False
-        if hasattr(model, "gradient_checkpointing_enable"):
+        if hasattr(model, "enable_gradient_checkpointing"):
+            model.enable_gradient_checkpointing()
+            enabled = True
+        if not enabled and hasattr(model, "gradient_checkpointing_enable"):
             try:
                 model.gradient_checkpointing_enable()
                 enabled = True
@@ -456,26 +516,49 @@ def _configure_backbone_and_memory(model, tcfg):
                 pass
 
 
-def _build_optimizer(model, lr, head_mult, weight_decay):
-    head_decay, head_no_decay, bb_decay, bb_no_decay = [], [], [], []
+def _build_optimizer(model, lr, head_mult, weight_decay, layer_decay=1.0):
+    """Build AdamW with decoupled weight decay, head LR multiplier, and optional layer-wise LR decay (LLRD)."""
+    use_llrd = 0.0 < float(layer_decay) < 0.999
+    buckets = {}
+
+    def _layer_lr_scale(name: str) -> float:
+        if not use_llrd:
+            return 1.0
+        # Support EoMT 24 layers ("eomt.layers.X.") and ViT/EVA02 ("blocks.X." / "encoder.layer.X.")
+        for pat, total_l in (("eomt.layers.", 24), ("backbone.blocks.", 24), ("backbone.encoder.layer.", 40)):
+            if pat in name:
+                rest = name.split(pat, 1)[1].split(".", 1)[0]
+                if rest.isdigit():
+                    depth = int(rest)
+                    return float(layer_decay) ** max(0, (total_l - 1) - depth)
+        if "embeddings." in name or "patch_embed" in name:
+            return float(layer_decay) ** 12
+        return 1.0
+
     for name, param in model.named_parameters():
         if not param.requires_grad:
             continue
-        is_no_decay = param.ndim <= 1 or name.endswith(".bias") or ("layer_norm" in name.lower()) or ("norm" in name.lower())
-        is_head = any(h in name for h in ("decode_head", "auxiliary_head", "classifier"))
-        if is_head:
-            (head_no_decay if is_no_decay else head_decay).append(param)
-        else:
-            (bb_no_decay if is_no_decay else bb_decay).append(param)
-    groups = []
-    if bb_decay:
-        groups.append({"params": bb_decay, "lr": lr, "weight_decay": weight_decay})
-    if bb_no_decay:
-        groups.append({"params": bb_no_decay, "lr": lr, "weight_decay": 0.0})
-    if head_decay:
-        groups.append({"params": head_decay, "lr": lr * head_mult, "weight_decay": weight_decay})
-    if head_no_decay:
-        groups.append({"params": head_no_decay, "lr": lr * head_mult, "weight_decay": 0.0})
+        is_no_decay = (
+            param.ndim <= 1
+            or name.endswith(".bias")
+            or ("layer_norm" in name.lower())
+            or ("layernorm" in name.lower())
+            or ("norm" in name.lower())
+            or ("pos_emb" in name.lower())
+            or ("query.weight" in name.lower())
+            or ("cls_token" in name.lower())
+            or ("register_tokens" in name.lower())
+        )
+        is_head = any(
+            h in name
+            for h in ("decode_head", "auxiliary_head", "classifier", "mask_head", "class_predictor", "upscale_block", "eomt.query", "lora_")
+        )
+        scale = head_mult if is_head else _layer_lr_scale(name)
+        g_lr = round(lr * scale, 10)
+        g_wd = 0.0 if is_no_decay else weight_decay
+        buckets.setdefault((g_lr, g_wd), []).append(param)
+
+    groups = [{"params": ps, "lr": g_lr, "weight_decay": g_wd} for (g_lr, g_wd), ps in buckets.items()]
     return torch.optim.AdamW(groups)
 
 
@@ -588,11 +671,13 @@ def train_segformer(cfg, train_rows, dev_rows, eval_rows, out_dir, label_desc=""
     warmup_ratio = float(tcfg.get("warmup_ratio", 0.1))
     max_grad_norm = float(tcfg.get("max_grad_norm", 1.0))
     dice_weight = float(tcfg.get("dice_weight", 0.25))
+    lovasz_weight = float(tcfg.get("lovasz_weight", 0.0))
+    layer_decay = float(tcfg.get("layer_decay", 1.0))
     label_smoothing = float(tcfg.get("label_smoothing", 0.0))
     ohem_keep_ratio = float(tcfg.get("ohem_keep_ratio", 0.30))
     ohem_weight = float(tcfg.get("ohem_weight", 0.0))
 
-    optimizer = _build_optimizer(model, lr, head_mult, wd)
+    optimizer = _build_optimizer(model, lr, head_mult, wd, layer_decay=layer_decay)
     steps_per_epoch = max(1, math.ceil(len(loader) / grad_accum))
     total_steps = max(1, epochs * steps_per_epoch)
     warmup_steps = max(1, int(round(total_steps * warmup_ratio)))
@@ -607,6 +692,7 @@ def train_segformer(cfg, train_rows, dev_rows, eval_rows, out_dir, label_desc=""
     ce_weight = class_weights.to(device) if class_weights is not None else None
     ce_loss_fn = nn.CrossEntropyLoss(weight=ce_weight, ignore_index=IGNORE, label_smoothing=label_smoothing)
     dice_loss_fn = SoftDiceLoss() if dice_weight > 0 else None
+    lovasz_loss_fn = LovaszSoftmaxLoss() if lovasz_weight > 0 else None
     scaler = torch.amp.GradScaler("cuda", enabled=use_scaler)
 
     history = []
@@ -658,7 +744,11 @@ def train_segformer(cfg, train_rows, dev_rows, eval_rows, out_dir, label_desc=""
                         loss_ce = up_logits.sum() * 0.0
                 else:
                     loss_ce = ce_loss_fn(up_logits, targets)
-                loss = loss_ce + (dice_weight * dice_loss_fn(up_logits, targets) if dice_loss_fn else 0.0)
+                loss = (
+                    loss_ce
+                    + (dice_weight * dice_loss_fn(up_logits, targets) if dice_loss_fn else 0.0)
+                    + (lovasz_weight * lovasz_loss_fn(up_logits, targets) if lovasz_loss_fn else 0.0)
+                )
                 loss_scaled = loss / grad_accum
 
             if torch.isnan(loss) or torch.isinf(loss):
